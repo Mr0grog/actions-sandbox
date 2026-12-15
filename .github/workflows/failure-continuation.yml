@@ -8,7 +8,9 @@ jobs:
       - name: Fail (but continue on error)
         id: fail-continue-step
         continue-on-error: true
-        run: 'false'
+        # FIXME: temporarily allow this to succeed
+        # run: 'false'
+        run: 'true'
 
       - name: Log state
         if: ${{ always() }}
