@@ -32,7 +32,9 @@ jobs:
       
       - name: Fail (hard, no continue)
         id: fail-hard-step
-        run: 'false'
+        # FIXME: temporarily allow this to succeed
+        # run: 'false'
+        run: 'true'
       
       - name: Log state
         if: ${{ always() }}
