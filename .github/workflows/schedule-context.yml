@@ -1,0 +1,13 @@
+name: Schedule Test
+
+on:
+  schedule:
+    # 3:00am ET, Monday - Friday
+    - cron: '*/15 * * * 1-5'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo 'github.event=${{ toJSON(github.event) }}
