@@ -2,7 +2,7 @@ name: Schedule Test
 
 on:
   schedule:
-    - cron: '*/10 * * * 1-5'
+    - cron: '1,11,21,31,41,51 * * * 1-5'
 
 jobs:
   test:
@@ -16,7 +16,7 @@ jobs:
           echo "hour=$(date +'%H')" >> "$GITHUB_OUTPUT"
 
       - uses: action-pack/cancel@c22754b6b46e77fe85f5fd1ac6bf0c9e012d54dc # v1.06
-        if: ${{ steps.hour.outputs.hour == '10' }}
+        if: ${{ steps.hour.outputs.hour == '9' }}
 
       - name: 'Wait a bit'
         run: |
